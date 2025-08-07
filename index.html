@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar JS untuk pengambilan Data </title>
+</head>
+<body>
+
+    <input type="text" id="inputNama" placeholder="Masukkan Nama">
+    <button id="tombol">TEKAN </button>
+
+    <ul id="hasilTampil"></ul>
+
+    <script>
+
+        const inputNama = document.getElementById("inputNama");
+        const tombol = document.getElementById("tombol");
+        const hasil = document.getElementById("hasilTampil");
+
+        tombol.addEventListener("click", function(){
+           const nama = inputNama.value;
+
+                if(nama.trim() === ""){
+                        alert ('Silahkan input');
+                        return;
+                    }    
+        // Elemen LI
+           const liBaru = document.createElement("li");
+           liBaru.textContent = nama + "";
+
+        // Buat Tombol Hapus 
+            const tombolHapus = document.createElement("button");
+            tombolHapus.textContent ="hapus";
+            tombolHapus.style.marginLeft = "10px";;
+            tombolHapus.addEventListener("click" , function() {
+               hasil.removeChild(liBaru); 
+            //    ni akan hapus <li> beserta isinya (termasuk tombol
+            });
+
+           
+            //masukkan li ke dalam ul
+           hasil.appendChild(liBaru);
+
+           // masukkan tombol ke dalam li baru
+           liBaru.appendChild(tombolHapus);
+
+
+            //Buat Tombol Edit 
+            const tombolEdit = document.createElement("button");
+            tombolEdit.textContent = "Edit";
+            tombolEdit.style.marginLeft = "5px";
+            tombolEdit.addEventListener("click", function(){
+                const dataBaru = prompt("Silahkan Masukkan Nama :", liBaru.firstChild.textContent);
+
+                if(dataBaru && dataBaru.trim()!== ""){
+                    liBaru.firstChild.textContent = dataBaru.trim();
+                }
+                
+            });
+               liBaru.appendChild(tombolEdit);
+
+
+
+
+
+
+           inputNama.value = "";
+        });
+    </script>
+    
+</body>
+</html>
